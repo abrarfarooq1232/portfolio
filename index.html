@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth scroll-pt-24">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="24/7 Real Estate Advisor - Find Your Dream Property With Confidence. Premium real estate consultancy.">
+    <title>24/7 Real Estate Advisor | Premium Properties</title>
+
+    <!-- Google Fonts: Playfair Display & Manrope -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        choco: '#5A3E2B',
+                        cocoa: '#4A2F23',
+                        coffee: '#6F4E37',
+                        gold: '#D4AF37',
+                        champagne: '#F5E6C8',
+                        ivory: '#FAF8F3',
+                        beige: '#F4EEE6',
+                    },
+                    fontFamily: {
+                        playfair: ['"Playfair Display"', 'serif'],
+                        manrope: ['Manrope', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'premium': '0 10px 40px -10px rgba(90, 62, 43, 0.15)',
+                        'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.1)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- EmailJS SDK (Prepared for abrarfarooq1232@gmail.com) -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function() {
+            // Placeholder: Initialize with your EmailJS Public Key
+            // Create an account at emailjs.com, connect it to abrarfarooq1232@gmail.com, and paste key here.
+            emailjs.init("YOUR_PUBLIC_KEY"); 
+        })();
+    </script>
+
+    <style>
+        body { font-family: 'Manrope', sans-serif; -webkit-tap-highlight-color: transparent; }
+        h1, h2, h3, h4, h5, h6, .font-playfair { font-family: 'Playfair Display', serif; }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .glass-dark {
+            background: rgba(74, 47, 35, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .text-gradient {
+            background: linear-gradient(45deg, #D4AF37, #F5E6C8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out; }
+        input:focus, textarea:focus, select:focus, button:focus { outline: none !important; box-shadow: none !important; }
+        .nav-link.active { color: #D4AF37 !important; }
+        
+        .loader {
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top: 3px solid #fff;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* Floating Label Styles */
+        .peer-focus\:scale-75:focus ~ label,
+        .peer:not(:placeholder-shown) ~ label {
+            transform: scale(0.75) translateY(-1.5rem);
+            color: #D4AF37;
+        }
+
+        /* Lightbox transitions */
+        #lightboxModal { transition: opacity 0.3s ease; }
+    </style>
+</head>
+<body class="bg-ivory text-cocoa antialiased selection:bg-gold selection:text-white relative">
+
+    <!-- Navigation -->
+    <header id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 bg-transparent py-4">
+        <div class="container mx-auto px-6 lg:px-12 flex justify-between items-center">
+            <a href="#home" class="transition-colors">
+                <img src="image1/unnamed.png" alt="24/7 Real Estate Logo" class="h-10 w-auto">
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden lg:flex space-x-8 items-center">
+                <a href="#home" class="nav-link text-white hover:text-gold transition-colors font-semibold text-sm uppercase tracking-wide">Home</a>
+                <a href="#about" class="nav-link text-white hover:text-gold transition-colors font-semibold text-sm uppercase tracking-wide">About</a>
+                <a href="#services" class="nav-link text-white hover:text-gold transition-colors font-semibold text-sm uppercase tracking-wide">Services</a>
+                <a href="#properties" class="nav-link text-white hover:text-gold transition-colors font-semibold text-sm uppercase tracking-wide">Properties</a>
+                <a href="#why-us" class="nav-link text-white hover:text-gold transition-colors font-semibold text-sm uppercase tracking-wide">Why Us</a>
+                <a href="#contact" class="nav-link text-white hover:text-gold transition-colors font-semibold text-sm uppercase tracking-wide">Contact</a>
+                <button onclick="document.getElementById('name').focus(); window.location.href='#contact'" class="bg-gold hover:bg-choco text-white px-6 py-2.5 rounded-full transition-all duration-300 shadow-lg hover:-translate-y-1 font-semibold cursor-pointer">Book Consultation</button>
+            </nav>
+
+            <!-- Mobile Toggle -->
+            <button id="mobile-menu-btn" class="lg:hidden text-white text-2xl focus:outline-none transition-colors">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Nav Menu -->
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-ivory shadow-premium border-t border-beige/50">
+            <div class="flex flex-col px-6 py-4 space-y-4 text-center">
+                <a href="#home" class="mobile-link text-cocoa hover:text-gold font-semibold">Home</a>
+                <a href="#about" class="mobile-link text-cocoa hover:text-gold font-semibold">About</a>
+                <a href="#services" class="mobile-link text-cocoa hover:text-gold font-semibold">Services</a>
+                <a href="#properties" class="mobile-link text-cocoa hover:text-gold font-semibold">Properties</a>
+                <a href="#why-us" class="mobile-link text-cocoa hover:text-gold font-semibold">Why Us</a>
+                <a href="#contact" class="mobile-link text-cocoa hover:text-gold font-semibold">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center pt-20">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=80" alt="Luxury Villa" class="w-full h-full object-cover object-center" loading="lazy">
+            <div class="absolute inset-0 bg-cocoa/60 mix-blend-multiply"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-cocoa/90 to-transparent"></div>
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10 flex flex-col items-center text-center mt-12 lg:mt-0">
+            <span data-aos="fade-down" class="text-gold tracking-[0.2em] uppercase text-sm font-bold mb-4 block">Premium Real Estate Consultancy</span>
+            <h1 data-aos="fade-up" data-aos-delay="100" class="text-4xl md:text-6xl lg:text-7xl font-playfair text-white font-bold leading-tight max-w-4xl mb-6">
+                Find Your Dream Property With <span class="text-gradient">Confidence</span>
+            </h1>
+            <p data-aos="fade-up" data-aos-delay="200" class="text-champagne/90 text-lg md:text-xl max-w-2xl mb-10 font-medium">
+                Discover exclusive luxury villas, premium apartments, and high-yield commercial spaces tailored for the elite.
+            </p>
+            
+            <div data-aos="fade-up" data-aos-delay="300" class="flex flex-col sm:flex-row gap-4">
+                <button onclick="window.location.href='#properties'" class="bg-gold hover:bg-white hover:text-choco text-white px-8 py-3.5 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl font-bold text-lg flex items-center justify-center gap-2 cursor-pointer">
+                    Explore Properties <i class="fas fa-arrow-right text-sm"></i>
+                </button>
+                <button onclick="document.getElementById('name').focus(); window.location.href='#contact'" class="bg-transparent border border-champagne text-champagne hover:bg-champagne hover:text-cocoa px-8 py-3.5 rounded-full transition-all duration-300 font-bold text-lg flex items-center justify-center gap-2 cursor-pointer">
+                    Talk to an Expert <i class="fas fa-headset text-sm"></i>
+                </button>
+            </div>
+        </div>
+
+        <a href="#about" class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white animate-bounce z-10 hidden md:block cursor-pointer">
+            <i class="fas fa-chevron-down text-2xl opacity-70 hover:opacity-100 transition-opacity text-gold"></i>
+        </a>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 lg:py-32 bg-ivory">
+        <div class="container mx-auto px-6 lg:px-12">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="lg:w-1/2 relative" data-aos="fade-right">
+                    <div class="grid grid-cols-2 gap-4">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=600&q=80" alt="Modern Interior" class="lightbox-img cursor-pointer rounded-2xl shadow-premium w-full h-64 object-cover mt-8 hover:scale-105 transition-transform" loading="lazy">
+                        <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=600&q=80" alt="Luxury Exterior" class="lightbox-img cursor-pointer rounded-2xl shadow-premium w-full h-64 object-cover hover:scale-105 transition-transform" loading="lazy">
+                    </div>
+                    <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white p-6 rounded-full shadow-2xl flex flex-col items-center justify-center border-[8px] border-ivory w-36 h-36">
+                        <span class="text-4xl font-bold text-choco font-playfair">10</span>
+                        <span class="text-xs font-bold text-gray-500 uppercase tracking-widest mt-1 text-center">Years<br>Exp</span>
+                    </div>
+                </div>
+
+                <div class="lg:w-1/2" data-aos="fade-left">
+                    <span class="text-gold font-bold uppercase tracking-wider text-sm">About Our Company</span>
+                    <h2 class="text-4xl lg:text-5xl font-playfair font-bold text-cocoa mt-4 mb-6">We Turn Your Property Dreams Into Reality</h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed font-medium">
+                        At 24/7 Real Estate Advisor, we don't just sell properties; we deliver luxury lifestyles. With over a decade of excellence in the real estate market, our premium consultancy ensures every client receives tailored, confidential, and high-value service.
+                    </p>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-gold mt-1"></i>
+                            <span class="text-gray-700 font-semibold">Exclusive access to off-market luxury listings.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-gold mt-1"></i>
+                            <span class="text-gray-700 font-semibold">Comprehensive legal and financial guidance.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-gold mt-1"></i>
+                            <span class="text-gray-700 font-semibold">Personalized property consultation available 24/7.</span>
+                        </li>
+                    </ul>
+
+                    <button onclick="window.location.href='#services'" class="inline-flex items-center gap-2 text-choco font-bold hover:text-gold transition-colors group cursor-pointer bg-transparent border-none">
+                        Discover Our Services 
+                        <i class="fas fa-arrow-right transform group-hover:translate-x-2 transition-transform"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 lg:py-32 bg-beige">
+        <div class="container mx-auto px-6 lg:px-12">
+            <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+                <span class="text-gold font-bold uppercase tracking-wider text-sm">Our Expertise</span>
+                <h2 class="text-4xl lg:text-5xl font-playfair font-bold text-cocoa mt-4 mb-4">Premium Real Estate Services</h2>
+                <p class="text-gray-600 font-medium">Tailored solutions for buyers, sellers, and investors seeking excellence.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-white p-10 rounded-2xl shadow-sm hover:shadow-premium transition-all duration-300 transform hover:-translate-y-2 group border border-transparent hover:border-gold/30 cursor-pointer" onclick="window.location.href='#properties'" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-beige rounded-full flex items-center justify-center text-gold text-2xl mb-6 group-hover:bg-gold group-hover:text-white transition-colors">
+                        <i class="fas fa-key"></i>
+                    </div>
+                    <h3 class="text-2xl font-playfair font-bold text-cocoa mb-3">Buying Property</h3>
+                    <p class="text-gray-600 mb-4 font-medium">Find your perfect home or commercial space with our curated selection of premium listings.</p>
+                    <span class="text-gold font-bold text-sm group-hover:text-choco flex items-center gap-1 mt-4">Learn More <i class="fas fa-arrow-right text-xs"></i></span>
+                </div>
+                <!-- Service 2 -->
+                <div class="bg-white p-10 rounded-2xl shadow-sm hover:shadow-premium transition-all duration-300 transform hover:-translate-y-2 group border border-transparent hover:border-gold/30 cursor-pointer" onclick="document.getElementById('req-sell').checked = true; window.location.href='#contact';" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-beige rounded-full flex items-center justify-center text-gold text-2xl mb-6 group-hover:bg-gold group-hover:text-white transition-colors">
+                        <i class="fas fa-tag"></i>
+                    </div>
+                    <h3 class="text-2xl font-playfair font-bold text-cocoa mb-3">Selling Property</h3>
+                    <p class="text-gray-600 mb-4 font-medium">Maximize your property's value with our expert marketing and vast network of elite buyers.</p>
+                    <span class="text-gold font-bold text-sm group-hover:text-choco flex items-center gap-1 mt-4">Learn More <i class="fas fa-arrow-right text-xs"></i></span>
+                </div>
+                <!-- Service 3 -->
+                <div class="bg-white p-10 rounded-2xl shadow-sm hover:shadow-premium transition-all duration-300 transform hover:-translate-y-2 group border border-transparent hover:border-gold/30 cursor-pointer" onclick="document.getElementById('req-invest').checked = true; window.location.href='#contact';" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 bg-beige rounded-full flex items-center justify-center text-gold text-2xl mb-6 group-hover:bg-gold group-hover:text-white transition-colors">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="text-2xl font-playfair font-bold text-cocoa mb-3">Property Investment</h3>
+                    <p class="text-gray-600 mb-4 font-medium">Strategic insights and exclusive opportunities to build a high-yielding real estate portfolio.</p>
+                    <span class="text-gold font-bold text-sm group-hover:text-choco flex items-center gap-1 mt-4">Learn More <i class="fas fa-arrow-right text-xs"></i></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Property Buying Guide (New Section) -->
+    <section class="py-20 bg-ivory border-t border-beige/50">
+        <div class="container mx-auto px-6 lg:px-12">
+            <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+                <span class="text-gold font-bold uppercase tracking-wider text-sm">Simple Steps</span>
+                <h2 class="text-4xl font-playfair font-bold text-cocoa mt-4 mb-4">Your Property Buying Guide</h2>
+            </div>
+            <div class="grid md:grid-cols-4 gap-6 text-center">
+                <div data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-20 h-20 mx-auto bg-beige rounded-full flex items-center justify-center text-gold text-3xl mb-4"><i class="fas fa-search-location"></i></div>
+                    <h4 class="font-bold text-cocoa text-lg mb-2">1. Explore</h4>
+                    <p class="text-sm text-gray-600 font-medium">Browse our premium listings and filter your dream locations.</p>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-20 h-20 mx-auto bg-beige rounded-full flex items-center justify-center text-gold text-3xl mb-4"><i class="fas fa-calendar-check"></i></div>
+                    <h4 class="font-bold text-cocoa text-lg mb-2">2. Schedule Visit</h4>
+                    <p class="text-sm text-gray-600 font-medium">Book a private tour with our senior real estate advisors.</p>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-20 h-20 mx-auto bg-beige rounded-full flex items-center justify-center text-gold text-3xl mb-4"><i class="fas fa-file-signature"></i></div>
+                    <h4 class="font-bold text-cocoa text-lg mb-2">3. Make an Offer</h4>
+                    <p class="text-sm text-gray-600 font-medium">We negotiate on your behalf for the best possible terms.</p>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-20 h-20 mx-auto bg-beige rounded-full flex items-center justify-center text-gold text-3xl mb-4"><i class="fas fa-home"></i></div>
+                    <h4 class="font-bold text-cocoa text-lg mb-2">4. Move In</h4>
+                    <p class="text-sm text-gray-600 font-medium">Finalize paperwork smoothly and get the keys to your new home.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Properties & Filter -->
+    <section id="properties" class="py-20 lg:py-32 bg-ivory">
+        <div class="container mx-auto px-6 lg:px-12">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-10" data-aos="fade-up">
+                <div class="max-w-2xl">
+                    <span class="text-gold font-bold uppercase tracking-wider text-sm">Featured Listings</span>
+                    <h2 class="text-4xl lg:text-5xl font-playfair font-bold text-cocoa mt-4">Discover Luxury Properties</h2>
+                </div>
+            </div>
+
+            <!-- Dynamic Property Filter -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-beige flex flex-col md:flex-row gap-4 mb-12" data-aos="fade-up" data-aos-delay="100">
+                <div class="flex-1">
+                    <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Location</label>
+                    <select id="filter-loc" onchange="filterProperties()" class="w-full bg-beige/30 border border-gray-200 text-cocoa font-semibold py-3 px-4 rounded-xl cursor-pointer">
+                        <option value="all">All Locations</option>
+                        <option value="USA">USA</option>
+                        <option value="UAE">UAE</option>
+                        <option value="UK">UK</option>
+                        <option value="France">France</option>
+                        <option value="Australia">Australia</option>
+                        <option value="Japan">Japan</option>
+                    </select>
+                </div>
+                <div class="flex-1">
+                    <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Property Type</label>
+                    <select id="filter-type" onchange="filterProperties()" class="w-full bg-beige/30 border border-gray-200 text-cocoa font-semibold py-3 px-4 rounded-xl cursor-pointer">
+                        <option value="all">All Types</option>
+                        <option value="Villa">Villa</option>
+                        <option value="Apartment">Apartment</option>
+                        <option value="Mansion">Mansion</option>
+                    </select>
+                </div>
+                <div class="flex-1">
+                    <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Budget</label>
+                    <select id="filter-budget" onchange="filterProperties()" class="w-full bg-beige/30 border border-gray-200 text-cocoa font-semibold py-3 px-4 rounded-xl cursor-pointer">
+                        <option value="all">Any Budget</option>
+                        <option value="low">Under ₹ 5 Cr</option>
+                        <option value="medium">₹ 5 Cr - ₹ 10 Cr</option>
+                        <option value="high">Above ₹ 10 Cr</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10" id="propertyGrid">
+                
+                <!-- Prop 1 -->
+                <div class="property-card bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-premium transition-all duration-300 flex flex-col" data-location="USA" data-type="Villa" data-budget="medium" data-aos="fade-up">
+                    <div class="relative overflow-hidden h-72">
+                        <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=800&q=80" alt="Villa" class="lightbox-img w-full h-full object-cover transform hover:scale-110 transition-transform duration-700 cursor-pointer" loading="lazy">
+                        <div class="absolute top-4 left-4 bg-choco text-white text-xs font-bold px-3 py-1.5 rounded uppercase tracking-wider">For Sale</div>
+                        <div class="absolute bottom-4 left-4 bg-white/90 backdrop-blur text-cocoa font-bold px-4 py-2 rounded-lg text-lg">₹ 5,50,00,000</div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="text-sm text-gold font-bold mb-2"><i class="fas fa-map-marker-alt mr-1"></i> Beverly Hills, USA</div>
+                        <h3 class="text-2xl font-playfair font-bold text-cocoa mb-4">Modern Glass Villa</h3>
+                        <div class="flex justify-between items-center border-t border-gray-100 pt-4 mb-6">
+                            <span class="text-gray-600 text-sm font-semibold"><i class="fas fa-bed text-choco mr-2"></i>5 Beds</span>
+                            <span class="text-gray-600 text-sm font-semibold"><i class="fas fa-bath text-choco mr-2"></i>6 Baths</span>
+                            <span class="text-gray-600 text-sm font-semibold"><i class="fas fa-vector-square text-choco mr-2"></i>8,500 sqft</span>
+                        </div>
+                        <button onclick="openModal('Modern Glass Villa', '₹ 5,50,00,000', 'Beverly Hills, USA', '5', '6', '8,500 sqft', 'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=1200&q=80', 'Experience unparalleled luxury in this modern glass villa. Featuring floor-to-ceiling windows, an infinity pool, smart home technology, and panoramic city views.', 'Infinity Pool, Smart Home, Gym, 4-Car Garage')" class="mt-auto w-full border border-choco text-choco hover:bg-choco hover:text-white py-3 rounded-xl transition-colors font-bold cursor-pointer">View Details</button>
+                    </div>
+                </div>
+
+                <!-- Prop 2 -->
+                <div class="property-card bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-premium transition-all duration-300 flex flex-col" data-location="UAE" data-type="Apartment" data-budget="low" data-aos="fade-up">
+                    <div class="relative overflow-hidden h-72">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80" alt="Apartment" class="lightbox-img w-full h-full object-cover transform hover:scale-110 transition-transform duration-700 cursor-pointer" loading="lazy">
+                        <div class="absolute top-4 left-4 bg-gold text-white text-xs font-bold px-3 py-1.5 rounded uppercase tracking-wider">For Rent</div>
+                        <div class="absolute bottom-4 left-4 bg-white/90 backdrop-blur text-cocoa font-bold px-4 py-2 rounded-lg text-lg">₹ 2,00,000 /mo</div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="text-sm text-gold font-bold mb-2"><i class="fas fa-map-marker-alt mr-1"></i> Downtown Dubai, UAE</div>
+                        <h3 class="text-2xl font-playfair font-bold text-cocoa mb-4">Penthouse Suite</h3>
+                        <div class="flex justify-between items-center border-t border-gray-100 pt-4 mb-6">
+                            <span class="text-gray-600 text-sm font-semibold"><i class="fas fa-bed text-choco mr-2"></i>3 Beds</span>
+                            <span class="text-gray-600 text-sm font-semibold"><i class="fas fa-bath text-choco mr-2"></i>4 Baths</span>
+                            <span class="text-gray-600 text-sm font-semibold"><i class="fas fa-vector-square text-choco mr-2"></i>4,200 sqft</span>
+                        </div>
+                        <button onclick="openModal('Penthouse Suite', '₹ 2,00,000 /mo', 'Downtown Dubai, UAE', '3', '4', '4,200 sqft', 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80', 'Live above the clouds in this ultra-luxurious penthouse. It offers a massive private terrace, designer furnishings, and unobstructed views of the city skyline.', 'Private Elevator, Terrace, Concierge, Spa')" class="mt-auto w-full border border-choco text-choco hover:bg-choco hover:text-white py-3 rounded-xl transition-colors font-bold cursor-pointer">View Details</button>
+                    </div>
+                </div>
+
+                <!-- Prop 3 -->
+                <div class="property-card bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-premium transition-all duration-300 flex flex-col" data-location="USA" data-type="Mansion" data-budget="high" data-aos="fade-up">
+                    <div class="relative overflow-hidden h-72">
+                        <img src="https://lh3.googleusercontent.com/gps-cs/AH1DqX9UDapyynTMfw1DIiDYsL16-65zWeUmDaUopErDLWxWhEZ0YT_GRGI3Qb-rOOZ5AY9GBFUo8GLr_HxL7dFtP6cxpB7x9fYYeNTUrHRo3A5Gz5YouP631yScvhT_t6xFdjXVBPabRw=w750-h606-p-k-no" alt="Mansion" class="lightbox-img w-full h-full object-cover transform hover:scale-110 transition-transform duration-700 cursor-pointer" loading="lazy">
+                        <div class="absolute top-4 left-4 bg-choco text-white text-xs font-bold px-3 py-1.5 rounded uppercase tracking-wider">For Sale</div>
+                        <div class="absolute bottom-4 left-4 bg-white/90 backdrop-blur text-cocoa font-bold px-4 py-2 rounded-lg text-lg">₹ 12,50,00,000</div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="text-sm text-gold font-bold mb-2"><i class="fas fa-map-marker-alt mr-1"></i> Miami Beach, USA</div>
+                        <h3 class="text-2xl font-playfair font-bold text-cocoa mb-4">Oceanfront Mansion</h3>
+                        <div class="flex justify-between items-center border-t border-gray-100 pt-4 mb-6">
+                            <span class="text-gray-600 text-sm font-semibold"><i class="fas fa-bed text-choco mr-2"></i>7 Beds</span>
+                            <span class="text-gray-600 text-sm font-semibold"><i class="fas fa-bath text-choco mr-2"></i>8 Baths</span>
+                            <span class="text-gray-600 text-sm font-semibold"><i class="fas fa-vector-square text-choco mr-2"></i>12,000 sqft</span>
+                        </div>
+                        <button onclick="openModal('Oceanfront Mansion', '₹ 12,50,00,000', 'Miami Beach, USA', '7', '8', '12,000 sqft', 'https://images.unsplash.com/photo-1600607688969-a5bfcd64bd2b?auto=format&fit=crop&w=1200&q=80', 'A spectacular oceanfront estate designed for grand entertaining and luxurious living. Includes private beach access, a home theater, and a wine cellar.', 'Private Beach, Theater, Wine Cellar, Guest House')" class="mt-auto w-full border border-choco text-choco hover:bg-choco hover:text-white py-3 rounded-xl transition-colors font-bold cursor-pointer">View Details</button>
+                    </div>
+                </div>
+
+                <!-- Prop 4 -->
+                <div class="property-card bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-premium transition-all duration-300 flex flex-col" data-location="UK" data-type="Apartment" data-budget="medium" data-aos="fade-up">
+                    <div class="relative overflow-hidden h-72">
+                        <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80" alt="Loft" class="lightbox-img w-full h-full object-cover transform hover:scale-110 transition-transform duration-700 cursor-pointer" loading="lazy">
+                        <div class="absolute top-4 left-4 bg-choco text-white text-xs font-bold px-3 py-1.5 rounded uppercase tracking-wider">For Sale</div>
+                        <div class="absolute bottom-4 left-4 bg-white/90 backdrop-blur text-cocoa font-bold px-4 py-2 rounded-lg text-lg">₹ 7,20,00,000</div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="text-sm text-gold font-bold mb-2"><i class="fas fa-map-marker-alt mr-1"></i> Mayfair, UK</div>
+                        <h3 class="text-2xl font-playfair font-bold text-cocoa mb-4">Luxury Sky Loft</h3>
+                        <div class="flex justify-between items-center border-t border-gray-100 pt-4 mb-6">
+                            <span class="text-gray-600 text-sm font-semibold"><i class="fas fa-bed text-choco mr-2"></i>4 Beds</span>
+                            <span class="text-gray-600 text-sm font-semibold"><i class="fas fa-bath text-choco mr-2"></i>4 Baths</span>
+                            <span class="text-gray-600 text-sm font-semibold"><i class="fas fa-vector-square text-choco mr-2"></i>5,500 sqft</span>
+                        </div>
+                        <button onclick="openModal('Luxury Sky Loft', '₹ 7,20,00,000', 'Mayfair, UK', '4', '4', '5,500 sqft', 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=80', 'Stunning modern loft in the heart of London. Features custom Italian cabinetry, wide plank oak floors, and a private rooftop garden.', 'Rooftop Garden, City Views, Valet Parking')" class="mt-auto w-full border border-choco text-choco hover:bg-choco hover:text-white py-3 rounded-xl transition-colors font-bold cursor-pointer">View Details</button>
+                    </div>
+                </div>
+
+                <!-- Prop 5 -->
+                <div class="property-card bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-premium transition-all duration-300 flex flex-col" data-location="France" data-type="Mansion" data-budget="high" data-aos="fade-up">
+                    <div class="relative overflow-hidden h-72">
+                        <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80" alt="Chateau" class="lightbox-img w-full h-full object-cover transform hover:scale-110 transition-transform duration-700 cursor-pointer" loading="lazy">
+                        <div class="absolute top-4 left-4 bg-choco text-white text-xs font-bold px-3 py-1.5 rounded uppercase tracking-wider">For Sale</div>
+                        <div class="absolute bottom-4 left-4 bg-white/90 backdrop-blur text-cocoa font-bold px-4 py-2 rounded-lg text-lg">₹ 15,00,00,000</div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="text-sm text-gold font-bold mb-2"><i class="fas fa-map-marker-alt mr-1"></i> Provence, France</div>
+                        <h3 class="text-2xl font-playfair font-bold text-cocoa mb-4">Classic French Chateau</h3>
+                        <div class="flex justify-between items-center border-t border-gray-100 pt-4 mb-6">
+                            <span class="text-gray-600 text-sm font-semibold"><i class="fas fa-bed text-choco mr-2"></i>10 Beds</span>
+                            <span class="text-gray-600 text-sm font-semibold"><i class="fas fa-bath text-choco mr-2"></i>12 Baths</span>
+                            <span class="text-gray-600 text-sm font-semibold"><i class="fas fa-vector-square text-choco mr-2"></i>20,000 sqft</span>
+                        </div>
+                        <button onclick="openModal('Classic French Chateau', '₹ 15,00,00,000', 'Provence, France', '10', '12', '20,000 sqft', 'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1200&q=80', 'Historic chateau set on 50 acres of vineyards and manicured gardens. Includes a private lake, helipad, and centuries-old architecture flawlessly restored.', 'Vineyard, Lake, Helipad, Historic Detail')" class="mt-auto w-full border border-choco text-choco hover:bg-choco hover:text-white py-3 rounded-xl transition-colors font-bold cursor-pointer">View Details</button>
+                    </div>
+                </div>
+
+                <!-- Prop 6 -->
+                <div class="property-card bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-premium transition-all duration-300 flex flex-col" data-location="Australia" data-type="Villa" data-budget="medium" data-aos="fade-up">
+                    <div class="relative overflow-hidden h-72">
+                        <img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=800&q=80" alt="Villa" class="lightbox-img w-full h-full object-cover transform hover:scale-110 transition-transform duration-700 cursor-pointer" loading="lazy">
+                        <div class="absolute top-4 left-4 bg-choco text-white text-xs font-bold px-3 py-1.5 rounded uppercase tracking-wider">For Sale</div>
+                        <div class="absolute bottom-4 left-4 bg-white/90 backdrop-blur text-cocoa font-bold px-4 py-2 rounded-lg text-lg">₹ 8,50,00,000</div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="text-sm text-gold font-bold mb-2"><i class="fas fa-map-marker-alt mr-1"></i> Sydney, Australia</div>
+                        <h3 class="text-2xl font-playfair font-bold text-cocoa mb-4">Coastal Cliff Villa</h3>
+                        <div class="flex justify-between items-center border-t border-gray-100 pt-4 mb-6">
+                            <span class="text-gray-600 text-sm font-semibold"><i class="fas fa-bed text-choco mr-2"></i>5 Beds</span>
+                            <span class="text-gray-600 text-sm font-semibold"><i class="fas fa-bath text-choco mr-2"></i>5 Baths</span>
+                            <span class="text-gray-600 text-sm font-semibold"><i class="fas fa-vector-square text-choco mr-2"></i>6,800 sqft</span>
+                        </div>
+                        <button onclick="openModal('Coastal Cliff Villa', '₹ 8,50,00,000', 'Sydney, Australia', '5', '5', '6,800 sqft', 'https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1200&q=80', 'Breathtaking coastal views from every room. This modern architectural masterpiece features a cantilevered pool over the cliff edge.', 'Cantilevered Pool, Ocean Views, Home Cinema')" class="mt-auto w-full border border-choco text-choco hover:bg-choco hover:text-white py-3 rounded-xl transition-colors font-bold cursor-pointer">View Details</button>
+                    </div>
+                </div>
+
+                <!-- Prop 7 -->
+                <div class="property-card bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-premium transition-all duration-300 flex flex-col" data-location="USA" data-type="Apartment" data-budget="low" data-aos="fade-up">
+                    <div class="relative overflow-hidden h-72">
+                        <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=800&q=80" alt="Apartment" class="lightbox-img w-full h-full object-cover transform hover:scale-110 transition-transform duration-700 cursor-pointer" loading="lazy">
+                        <div class="absolute top-4 left-4 bg-gold text-white text-xs font-bold px-3 py-1.5 rounded uppercase tracking-wider">For Rent</div>
+                        <div class="absolute bottom-4 left-4 bg-white/90 backdrop-blur text-cocoa font-bold px-4 py-2 rounded-lg text-lg">₹ 1,50,000 /mo</div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="text-sm text-gold font-bold mb-2"><i class="fas fa-map-marker-alt mr-1"></i> Manhattan, USA</div>
+                        <h3 class="text-2xl font-playfair font-bold text-cocoa mb-4">Central Park View Condo</h3>
+                        <div class="flex justify-between items-center border-t border-gray-100 pt-4 mb-6">
+                            <span class="text-gray-600 text-sm font-semibold"><i class="fas fa-bed text-choco mr-2"></i>2 Beds</span>
+                            <span class="text-gray-600 text-sm font-semibold"><i class="fas fa-bath text-choco mr-2"></i>2 Baths</span>
+                            <span class="text-gray-600 text-sm font-semibold"><i class="fas fa-vector-square text-choco mr-2"></i>2,100 sqft</span>
+                        </div>
+                        <button onclick="openModal('Central Park View Condo', '₹ 1,50,000 /mo', 'Manhattan, USA', '2', '2', '2,100 sqft', 'https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=1200&q=80', 'Ultra-luxurious condo overlooking Central Park. Five-star building amenities, 24/7 doorman, and exquisite interior finishes.', 'Park Views, Doorman, Fitness Center')" class="mt-auto w-full border border-choco text-choco hover:bg-choco hover:text-white py-3 rounded-xl transition-colors font-bold cursor-pointer">View Details</button>
+                    </div>
+                </div>
+
+                <!-- Prop 8 -->
+                <div class="property-card bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-premium transition-all duration-300 flex flex-col" data-location="Japan" data-type="Apartment" data-budget="medium" data-aos="fade-up">
+                    <div class="relative overflow-hidden h-72">
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80" alt="Condo" class="lightbox-img w-full h-full object-cover transform hover:scale-110 transition-transform duration-700 cursor-pointer" loading="lazy">
+                        <div class="absolute top-4 left-4 bg-choco text-white text-xs font-bold px-3 py-1.5 rounded uppercase tracking-wider">For Sale</div>
+                        <div class="absolute bottom-4 left-4 bg-white/90 backdrop-blur text-cocoa font-bold px-4 py-2 rounded-lg text-lg">₹ 6,00,00,000</div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="text-sm text-gold font-bold mb-2"><i class="fas fa-map-marker-alt mr-1"></i> Tokyo, Japan</div>
+                        <h3 class="text-2xl font-playfair font-bold text-cocoa mb-4">Zen Tower Residence</h3>
+                        <div class="flex justify-between items-center border-t border-gray-100 pt-4 mb-6">
+                            <span class="text-gray-600 text-sm font-semibold"><i class="fas fa-bed text-choco mr-2"></i>3 Beds</span>
+                            <span class="text-gray-600 text-sm font-semibold"><i class="fas fa-bath text-choco mr-2"></i>3 Baths</span>
+                            <span class="text-gray-600 text-sm font-semibold"><i class="fas fa-vector-square text-choco mr-2"></i>3,200 sqft</span>
+                        </div>
+                        <button onclick="openModal('Zen Tower Residence', '₹ 6,00,00,000', 'Tokyo, Japan', '3', '3', '3,200 sqft', 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80', 'Minimalist luxury high above Tokyo. Integrates traditional Japanese aesthetics with cutting-edge smart home technology.', 'Smart Home, Zen Garden Balcony, Concierge')" class="mt-auto w-full border border-choco text-choco hover:bg-choco hover:text-white py-3 rounded-xl transition-colors font-bold cursor-pointer">View Details</button>
+                    </div>
+                </div>
+
+                <!-- Prop 9 -->
+                <div class="property-card bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-premium transition-all duration-300 flex flex-col" data-location="USA" data-type="Villa" data-budget="high" data-aos="fade-up">
+                    <div class="relative overflow-hidden h-72">
+                        <img src="https://images.unsplash.com/photo-1512915922686-57c11dde9b6b?auto=format&fit=crop&w=800&q=80" alt="Villa" class="lightbox-img w-full h-full object-cover transform hover:scale-110 transition-transform duration-700 cursor-pointer" loading="lazy">
+                        <div class="absolute top-4 left-4 bg-choco text-white text-xs font-bold px-3 py-1.5 rounded uppercase tracking-wider">For Sale</div>
+                        <div class="absolute bottom-4 left-4 bg-white/90 backdrop-blur text-cocoa font-bold px-4 py-2 rounded-lg text-lg">₹ 18,00,00,000</div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="text-sm text-gold font-bold mb-2"><i class="fas fa-map-marker-alt mr-1"></i> Los Angeles, USA</div>
+                        <h3 class="text-2xl font-playfair font-bold text-cocoa mb-4">Hollywood Hills Estate</h3>
+                        <div class="flex justify-between items-center border-t border-gray-100 pt-4 mb-6">
+                            <span class="text-gray-600 text-sm font-semibold"><i class="fas fa-bed text-choco mr-2"></i>8 Beds</span>
+                            <span class="text-gray-600 text-sm font-semibold"><i class="fas fa-bath text-choco mr-2"></i>10 Baths</span>
+                            <span class="text-gray-600 text-sm font-semibold"><i class="fas fa-vector-square text-choco mr-2"></i>15,000 sqft</span>
+                        </div>
+                        <button onclick="openModal('Hollywood Hills Estate', '₹ 18,00,00,000', 'Los Angeles, USA', '8', '10', '15,000 sqft', 'https://images.unsplash.com/photo-1512915922686-57c11dde9b6b?auto=format&fit=crop&w=1200&q=80', 'Iconic estate with unparalleled views of Los Angeles. Features a massive infinity pool, bowling alley, auto gallery, and sprawling grounds.', 'Auto Gallery, Bowling Alley, Infinity Pool, Cinema')" class="mt-auto w-full border border-choco text-choco hover:bg-choco hover:text-white py-3 rounded-xl transition-colors font-bold cursor-pointer">View Details</button>
+                    </div>
+                </div>
+
+            </div>
+            <div id="no-results" class="hidden text-center text-gray-500 font-bold py-10">No properties match your filter criteria.</div>
+        </div>
+    </section>
+
+    <!-- Recent Property Sales (New Section) -->
+    <section class="py-16 bg-beige/30">
+        <div class="container mx-auto px-6 lg:px-12">
+            <h3 class="text-2xl font-playfair font-bold text-cocoa mb-8 border-l-4 border-gold pl-4">Recently Sold by Us</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="relative rounded-xl overflow-hidden shadow-sm group">
+                    <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=400&q=80" alt="Sold" class="w-full h-48 object-cover transform group-hover:scale-105 transition-transform cursor-pointer lightbox-img">
+                    <div class="absolute inset-0 bg-cocoa/40 flex items-center justify-center"><span class="bg-choco text-white font-bold px-4 py-1 rounded-full text-sm">SOLD</span></div>
+                </div>
+                <div class="relative rounded-xl overflow-hidden shadow-sm group">
+                    <img src="https://images.unsplash.com/photo-1572120360610-d971b9d7767c?auto=format&fit=crop&w=400&q=80" alt="Sold" class="w-full h-48 object-cover transform group-hover:scale-105 transition-transform cursor-pointer lightbox-img">
+                    <div class="absolute inset-0 bg-cocoa/40 flex items-center justify-center"><span class="bg-choco text-white font-bold px-4 py-1 rounded-full text-sm">SOLD</span></div>
+                </div>
+                <div class="relative rounded-xl overflow-hidden shadow-sm group">
+                    <img src="https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?auto=format&fit=crop&w=400&q=80" alt="Sold" class="w-full h-48 object-cover transform group-hover:scale-105 transition-transform cursor-pointer lightbox-img">
+                    <div class="absolute inset-0 bg-cocoa/40 flex items-center justify-center"><span class="bg-choco text-white font-bold px-4 py-1 rounded-full text-sm">SOLD</span></div>
+                </div>
+                <div class="relative rounded-xl overflow-hidden shadow-sm group">
+                    <img src="https://images.unsplash.com/photo-1599427303058-f04cbcf4756f?auto=format&fit=crop&w=400&q=80" alt="Sold" class="w-full h-48 object-cover transform group-hover:scale-105 transition-transform cursor-pointer lightbox-img">
+                    <div class="absolute inset-0 bg-cocoa/40 flex items-center justify-center"><span class="bg-choco text-white font-bold px-4 py-1 rounded-full text-sm">SOLD</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Locations (New Section) -->
+    <section class="py-20 lg:py-32 bg-white">
+        <div class="container mx-auto px-6 lg:px-12">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="text-gold font-bold uppercase tracking-wider text-sm">Global Reach</span>
+                <h2 class="text-4xl lg:text-5xl font-playfair font-bold text-cocoa mt-4">Featured Locations</h2>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Location 1 -->
+                <div class="relative h-80 rounded-2xl overflow-hidden group cursor-pointer" onclick="document.getElementById('filter-loc').value='UAE'; filterProperties(); window.location.href='#properties';">
+                    <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=600&q=80" alt="Dubai" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-cocoa/90 to-transparent"></div>
+                    <div class="absolute bottom-6 left-6 text-white">
+                        <h4 class="text-2xl font-playfair font-bold">Dubai</h4>
+                        <p class="text-gold text-sm font-medium">120+ Properties</p>
+                    </div>
+                </div>
+                <!-- Location 2 -->
+                <div class="relative h-80 rounded-2xl overflow-hidden group cursor-pointer" onclick="document.getElementById('filter-loc').value='USA'; filterProperties(); window.location.href='#properties';">
+                    <img src="https://images.unsplash.com/photo-1534430480872-3498386e7856?auto=format&fit=crop&w=600&q=80" alt="New York" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-cocoa/90 to-transparent"></div>
+                    <div class="absolute bottom-6 left-6 text-white">
+                        <h4 class="text-2xl font-playfair font-bold">New York</h4>
+                        <p class="text-gold text-sm font-medium">85+ Properties</p>
+                    </div>
+                </div>
+                <!-- Location 3 -->
+                <div class="relative h-80 rounded-2xl overflow-hidden group cursor-pointer" onclick="document.getElementById('filter-loc').value='UK'; filterProperties(); window.location.href='#properties';">
+                    <img src="https://images.pexels.com/photos/372470/pexels-photo-372470.jpeg" alt="London" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-cocoa/90 to-transparent"></div>
+                    <div class="absolute bottom-6 left-6 text-white">
+                        <h4 class="text-2xl font-playfair font-bold">London</h4>
+                        <p class="text-gold text-sm font-medium">60+ Properties</p>
+                    </div>
+                </div>
+                <!-- Location 4 -->
+                <div class="relative h-80 rounded-2xl overflow-hidden group cursor-pointer" onclick="document.getElementById('filter-loc').value='France'; filterProperties(); window.location.href='#properties';">
+                    <img src="https://images.pexels.com/photos/5822697/pexels-photo-5822697.jpeg" alt="Paris" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-cocoa/90 to-transparent"></div>
+                    <div class="absolute bottom-6 left-6 text-white">
+                        <h4 class="text-2xl font-playfair font-bold">Paris</h4>
+                        <p class="text-gold text-sm font-medium">40+ Properties</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us (Left Old, Right New) & Investment Benefits -->
+    <section id="why-us" class="py-20 lg:py-32 bg-ivory relative overflow-hidden border-t border-beige">
+        <div class="container mx-auto px-6 lg:px-12 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center mb-24">
+                
+                <!-- Left Side: Unchanged -->
+                <div>
+                    <span class="text-gold font-bold uppercase tracking-wider text-sm">Why Choose Us</span>
+                    <h2 class="text-4xl lg:text-5xl font-playfair font-bold text-cocoa mt-4 mb-10">Unmatched Excellence in Real Estate</h2>
+                    
+                    <div class="space-y-8">
+                        <div class="flex items-start gap-6" data-aos="fade-right" data-aos-delay="100">
+                            <div class="w-14 h-14 bg-choco rounded-full flex-shrink-0 flex items-center justify-center text-gold text-2xl shadow-lg">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-cocoa mb-2">Trusted & Secure</h4>
+                                <p class="text-gray-600 font-medium">Every transaction is handled with absolute confidentiality and legal precision.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-6" data-aos="fade-right" data-aos-delay="200">
+                            <div class="w-14 h-14 bg-choco rounded-full flex-shrink-0 flex items-center justify-center text-gold text-2xl shadow-lg">
+                                <i class="fas fa-gem"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-cocoa mb-2">Premium Portfolio</h4>
+                                <p class="text-gray-600 font-medium">Access to highly coveted, off-market properties not available to the public.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-6" data-aos="fade-right" data-aos-delay="300">
+                            <div class="w-14 h-14 bg-choco rounded-full flex-shrink-0 flex items-center justify-center text-gold text-2xl shadow-lg">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-cocoa mb-2">Expert Advisors</h4>
+                                <p class="text-gray-600 font-medium">A dedicated team of senior consultants working 24/7 for your success.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side: Improved Premium Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6" data-aos="fade-left">
+                    <div class="bg-white p-8 rounded-3xl shadow-premium border border-beige transform hover:-translate-y-2 transition-transform">
+                        <i class="fas fa-crown text-4xl text-gold mb-4"></i>
+                        <h4 class="font-bold text-cocoa text-xl mb-2">Elite Network</h4>
+                        <p class="text-sm text-gray-600 font-medium">Direct connections with UHNW individuals globally.</p>
+                    </div>
+                    <div class="bg-cocoa p-8 rounded-3xl shadow-premium border border-choco transform hover:-translate-y-2 transition-transform mt-0 sm:mt-12">
+                        <i class="fas fa-handshake text-4xl text-gold mb-4"></i>
+                        <h4 class="font-bold text-white text-xl mb-2">Discreet Service</h4>
+                        <p class="text-sm text-champagne/80 font-medium">Absolute privacy maintained throughout the process.</p>
+                    </div>
+                    <div class="bg-champagne p-8 rounded-3xl shadow-premium border border-gold/30 transform hover:-translate-y-2 transition-transform">
+                        <i class="fas fa-chart-pie text-4xl text-choco mb-4"></i>
+                        <h4 class="font-bold text-cocoa text-xl mb-2">Data Driven</h4>
+                        <p class="text-sm text-gray-700 font-medium">Advanced market analytics for precise valuations.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-3xl shadow-premium border border-beige transform hover:-translate-y-2 transition-transform mt-0 sm:mt-12">
+                        <i class="fas fa-globe text-4xl text-gold mb-4"></i>
+                        <h4 class="font-bold text-cocoa text-xl mb-2">Global Reach</h4>
+                        <p class="text-sm text-gray-600 font-medium">International legal and tax experts at your disposal.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Investment Benefits (New Section) -->
+            <div class="border-t border-beige pt-16" data-aos="fade-up">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl font-playfair font-bold text-cocoa mb-4">Why Invest in Luxury Real Estate?</h3>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8 text-center">
+                    <div>
+                        <div class="w-16 h-16 mx-auto bg-white shadow-sm rounded-full flex items-center justify-center text-gold text-2xl mb-4 border border-beige"><i class="fas fa-chart-line"></i></div>
+                        <h5 class="font-bold text-cocoa text-lg">High Appreciation</h5>
+                        <p class="text-gray-600 text-sm mt-2 font-medium">Luxury markets consistently outpace standard real estate in value growth over time.</p>
+                    </div>
+                    <div>
+                        <div class="w-16 h-16 mx-auto bg-white shadow-sm rounded-full flex items-center justify-center text-gold text-2xl mb-4 border border-beige"><i class="fas fa-shield-alt"></i></div>
+                        <h5 class="font-bold text-cocoa text-lg">Inflation Hedge</h5>
+                        <p class="text-gray-600 text-sm mt-2 font-medium">Tangible premium assets provide excellent protection against economic inflation.</p>
+                    </div>
+                    <div>
+                        <div class="w-16 h-16 mx-auto bg-white shadow-sm rounded-full flex items-center justify-center text-gold text-2xl mb-4 border border-beige"><i class="fas fa-coins"></i></div>
+                        <h5 class="font-bold text-cocoa text-lg">Passive Income</h5>
+                        <p class="text-gray-600 text-sm mt-2 font-medium">Generate substantial yields through elite rental and commercial leasing markets.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Redesigned Statistics Section -->
+    <section class="py-24 relative overflow-hidden bg-cocoa" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80'); background-attachment: fixed; background-size: cover; background-position: center;">
+        <div class="absolute inset-0 bg-gradient-to-r from-cocoa/95 to-choco/90 mix-blend-multiply"></div>
+        <div class="container mx-auto px-6 lg:px-12 relative z-10">
+            <div id="stats-section" class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="glass-dark p-8 rounded-3xl" data-aos="zoom-in" data-aos-delay="100">
+                    <h2 class="text-4xl lg:text-5xl font-playfair font-bold text-gold counter" data-target="1500">0</h2>
+                    <p class="text-white font-bold mt-3 tracking-wide">Properties Sold</p>
+                </div>
+                <div class="glass-dark p-8 rounded-3xl" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="flex justify-center items-center">
+                        <h2 class="text-4xl lg:text-5xl font-playfair font-bold text-gold counter" data-target="500">0</h2>
+                        <span class="text-4xl font-playfair font-bold text-gold">+</span>
+                    </div>
+                    <p class="text-white font-bold mt-3 tracking-wide">Happy Clients</p>
+                </div>
+                <div class="glass-dark p-8 rounded-3xl" data-aos="zoom-in" data-aos-delay="300">
+                    <h2 class="text-4xl lg:text-5xl font-playfair font-bold text-gold counter" data-target="15">0</h2>
+                    <p class="text-white font-bold mt-3 tracking-wide">Awards Won</p>
+                </div>
+                <div class="glass-dark p-8 rounded-3xl" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="flex justify-center items-center">
+                        <h2 class="text-4xl lg:text-5xl font-playfair font-bold text-gold counter" data-target="10">0</h2>
+                        <span class="text-4xl font-playfair font-bold text-gold">+</span>
+                    </div>
+                    <p class="text-white font-bold mt-3 tracking-wide">Years Experience</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mortgage Assistance (New Section) -->
+    <section class="py-20 bg-ivory">
+        <div class="container mx-auto px-6 lg:px-12">
+            <div class="bg-beige rounded-3xl p-10 lg:p-16 flex flex-col md:flex-row items-center gap-10 shadow-sm border border-gold/20">
+                <div class="md:w-1/2">
+                    <span class="text-gold font-bold uppercase tracking-wider text-sm">Financial Services</span>
+                    <h2 class="text-3xl lg:text-4xl font-playfair font-bold text-cocoa mt-2 mb-4">Mortgage & Financing Assistance</h2>
+                    <p class="text-gray-700 font-medium mb-6">Our dedicated financial partners provide bespoke mortgage solutions with exclusive rates for luxury property buyers. We handle the complexities so you can focus on your new home.</p>
+                    <button onclick="document.getElementById('name').focus(); window.location.href='#contact';" class="bg-choco hover:bg-cocoa text-white px-8 py-3 rounded-full transition-all font-bold shadow-md cursor-pointer">Consult a Financial Expert</button>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=600&q=80" alt="Finance" class="rounded-2xl shadow-premium lightbox-img cursor-pointer">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Meet Our Advisors (New Section) -->
+    <section class="py-20 bg-white border-t border-beige">
+        <div class="container mx-auto px-6 lg:px-12">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="text-gold font-bold uppercase tracking-wider text-sm">Our Team</span>
+                <h2 class="text-4xl lg:text-5xl font-playfair font-bold text-cocoa mt-4">Meet Our Senior Advisors</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Advisor 1 -->
+                <div class="text-center group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="relative w-48 h-48 mx-auto rounded-full overflow-hidden mb-6 shadow-premium border-4 border-ivory">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80" alt="Advisor" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform">
+                    </div>
+                    <h4 class="font-bold text-cocoa text-xl font-playfair">Robert Sterling</h4>
+                    <p class="text-gold font-bold text-sm mb-3">Head of Luxury Sales</p>
+                    <div class="flex justify-center gap-3">
+                        <a href="javascript:void(0)" class="text-gray-400 hover:text-choco"><i class="fab fa-linkedin"></i></a>
+                        <a href="javascript:void(0)" class="text-gray-400 hover:text-choco"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+                <!-- Advisor 2 -->
+                <div class="text-center group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="relative w-48 h-48 mx-auto rounded-full overflow-hidden mb-6 shadow-premium border-4 border-ivory">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80" alt="Advisor" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform">
+                    </div>
+                    <h4 class="font-bold text-cocoa text-xl font-playfair">Elena Rostova</h4>
+                    <p class="text-gold font-bold text-sm mb-3">International Investment Lead</p>
+                    <div class="flex justify-center gap-3">
+                        <a href="javascript:void(0)" class="text-gray-400 hover:text-choco"><i class="fab fa-linkedin"></i></a>
+                        <a href="javascript:void(0)" class="text-gray-400 hover:text-choco"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+                <!-- Advisor 3 -->
+                <div class="text-center group" data-aos="fade-up" data-aos-delay="300">
+                    <div class="relative w-48 h-48 mx-auto rounded-full overflow-hidden mb-6 shadow-premium border-4 border-ivory">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80" alt="Advisor" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform">
+                    </div>
+                    <h4 class="font-bold text-cocoa text-xl font-playfair">Michael Chen</h4>
+                    <p class="text-gold font-bold text-sm mb-3">Commercial Real Estate Director</p>
+                    <div class="flex justify-center gap-3">
+                        <a href="javascript:void(0)" class="text-gray-400 hover:text-choco"><i class="fab fa-linkedin"></i></a>
+                        <a href="javascript:void(0)" class="text-gray-400 hover:text-choco"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Redesigned Testimonials Section (Grid Layout) -->
+    <section class="py-20 lg:py-32 bg-ivory">
+        <div class="container mx-auto px-6 lg:px-12 relative">
+            <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+                <span class="text-gold font-bold uppercase tracking-wider text-sm">Testimonials</span>
+                <h2 class="text-4xl lg:text-5xl font-playfair font-bold text-cocoa mt-4">What Our Clients Say</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-10 rounded-2xl shadow-sm hover:shadow-premium transform hover:-translate-y-2 transition-all text-center border border-beige flex flex-col" data-aos="fade-up">
+                    <div class="text-gold text-xl mb-4"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="text-gray-600 italic mb-8 text-lg font-medium flex-grow">"The level of professionalism and dedication is unmatched. They found us our dream home off-market and negotiated a brilliant deal. Highly recommended!"</p>
+                    <h4 class="font-bold text-cocoa text-lg">James Anderson</h4>
+                    <span class="text-sm text-gray-500 font-bold">CEO, TechCorp</span>
+                </div>
+                
+                <div class="bg-white p-10 rounded-2xl shadow-sm hover:shadow-premium transform hover:-translate-y-2 transition-all text-center border border-beige flex flex-col" data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-gold text-xl mb-4"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="text-gray-600 italic mb-8 text-lg font-medium flex-grow">"Selling our luxury apartment was seamless. Their marketing strategy is top-tier, and they handled everything 24/7 just as their name suggests."</p>
+                    <h4 class="font-bold text-cocoa text-lg">Sarah Jenkins</h4>
+                    <span class="text-sm text-gray-500 font-bold">Property Investor</span>
+                </div>
+                
+                <div class="bg-white p-10 rounded-2xl shadow-sm hover:shadow-premium transform hover:-translate-y-2 transition-all text-center border border-beige flex flex-col" data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-gold text-xl mb-4"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="text-gray-600 italic mb-8 text-lg font-medium flex-grow">"A truly premium experience. Their agents have deep market knowledge and treated us with absolute priority from start to finish."</p>
+                    <h4 class="font-bold text-cocoa text-lg">Michael Chen</h4>
+                    <span class="text-sm text-gray-500 font-bold">Business Owner</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Awards & Trusted Partners (New Section) -->
+    <section class="py-16 bg-beige">
+        <div class="container mx-auto px-6 lg:px-12 text-center">
+            <h3 class="text-2xl font-playfair font-bold text-cocoa mb-10">Recognized by the Best</h3>
+            <div class="flex flex-wrap justify-center gap-12 lg:gap-24 opacity-60">
+                <!-- Using FontAwesome icons as dummy logos/awards for safety -->
+                <i class="fas fa-award text-5xl hover:text-gold transition-colors cursor-pointer"></i>
+                <i class="fas fa-trophy text-5xl hover:text-gold transition-colors cursor-pointer"></i>
+                <i class="fas fa-medal text-5xl hover:text-gold transition-colors cursor-pointer"></i>
+                <i class="fab fa-forumbeea text-5xl hover:text-gold transition-colors cursor-pointer"></i>
+                <i class="fab fa-houzz text-5xl hover:text-gold transition-colors cursor-pointer"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 lg:py-32 bg-ivory border-t border-beige" id="faq">
+        <div class="container mx-auto px-6 lg:px-12 max-w-4xl">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="text-gold font-bold uppercase tracking-wider text-sm">FAQ</span>
+                <h2 class="text-4xl lg:text-5xl font-playfair font-bold text-cocoa mt-4">Frequently Asked Questions</h2>
+            </div>
+
+            <div class="space-y-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden faq-item cursor-pointer">
+                    <button type="button" class="w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none faq-btn">
+                        <span class="font-bold text-cocoa text-lg">Do you handle international property investments?</span>
+                        <i class="fas fa-plus text-gold transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer px-6 bg-ivory">
+                        <p class="py-4 text-gray-600 font-medium">Yes, we have an extensive network of international partners and assist clients in acquiring premium properties globally, handling all legal and financial complexities.</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden faq-item cursor-pointer">
+                    <button type="button" class="w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none faq-btn">
+                        <span class="font-bold text-cocoa text-lg">What makes your consultancy different?</span>
+                        <i class="fas fa-plus text-gold transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer px-6 bg-ivory">
+                        <p class="py-4 text-gray-600 font-medium">We offer a 24/7 dedicated advisory service, access to exclusive off-market listings, and a deeply personalized approach that focuses on long-term wealth building.</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden faq-item cursor-pointer">
+                    <button type="button" class="w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none faq-btn">
+                        <span class="font-bold text-cocoa text-lg">How do you value a luxury property?</span>
+                        <i class="fas fa-plus text-gold transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer px-6 bg-ivory">
+                        <p class="py-4 text-gray-600 font-medium">Our valuation experts use a combination of advanced market analytics, recent comparable sales, architectural significance, and current high-net-worth buyer trends.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call To Action Banner (New Section) -->
+    <section class="py-24 bg-choco relative overflow-hidden">
+        <div class="absolute inset-0 bg-cocoa/50 mix-blend-multiply z-0"></div>
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <h2 class="text-4xl lg:text-5xl font-playfair font-bold text-white mb-6">Ready to Find Your Dream Property?</h2>
+            <p class="text-champagne/80 text-lg mb-8 max-w-2xl mx-auto font-medium">Connect with our senior advisors today and gain exclusive access to the world's most luxurious real estate.</p>
+            <button onclick="document.getElementById('name').focus(); window.location.href='#contact'" class="bg-gold hover:bg-white hover:text-choco text-white px-10 py-4 rounded-full transition-all font-bold text-lg shadow-xl cursor-pointer">Contact Us Now</button>
+        </div>
+    </section>
+
+    <!-- Redesigned Contact Section -->
+    <section id="contact" class="py-20 lg:py-32 bg-ivory relative">
+        <div class="container mx-auto px-6 lg:px-12">
+            <div class="bg-white rounded-3xl shadow-premium overflow-hidden flex flex-col lg:flex-row">
+                
+                <!-- Contact Details -->
+                <div class="lg:w-2/5 bg-cocoa text-white p-10 lg:p-14 relative overflow-hidden">
+                    <div class="absolute -bottom-24 -right-24 w-64 h-64 bg-gold rounded-full opacity-20 blur-3xl"></div>
+                    
+                    <h3 class="text-3xl font-playfair font-bold mb-8 relative z-10">Get In Touch</h3>
+                    <p class="text-champagne/80 mb-10 relative z-10 font-medium">Ready to find your dream property? Reach out to our senior advisors today for a confidential consultation.</p>
+                    
+                    <div class="space-y-6 relative z-10">
+                        <div class="flex items-start gap-4">
+                            <i class="fas fa-map-marker-alt text-gold text-xl mt-1"></i>
+                            <div>
+                                <h5 class="font-bold text-lg">Office Location</h5>
+                                <p class="text-champagne/80 font-medium">450 Luxury Avenue, Suite 100<br>Beverly Hills, USA</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <i class="fas fa-phone-alt text-gold text-xl mt-1"></i>
+                            <div>
+                                <h5 class="font-bold text-lg">Phone</h5>
+                                <p class="text-champagne/80 font-medium">+1 (800) 123-4567</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <i class="fas fa-envelope text-gold text-xl mt-1"></i>
+                            <div>
+                                <h5 class="font-bold text-lg">Email</h5>
+                                <p class="text-champagne/80 font-medium">abrarfarooq1232@gmail.com</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-12 h-48 w-full bg-choco rounded-xl relative overflow-hidden z-10 group cursor-pointer" onclick="window.open('https://maps.google.com/?q=Beverly+Hills', '_blank')">
+                        <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=600&q=80" alt="Map" class="w-full h-full object-cover opacity-60 group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <span class="bg-cocoa text-white px-4 py-2 rounded-lg shadow-lg font-bold text-sm flex items-center gap-2">
+                                <i class="fas fa-map"></i> View on Maps
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Premium Contact Form (EmailJS Ready) -->
+                <div class="lg:w-3/5 p-10 lg:p-14 bg-white relative">
+                    <h3 class="text-3xl font-playfair font-bold text-cocoa mb-2">Book Free Consultation</h3>
+                    <p class="text-gray-500 mb-8 font-medium">Fill out the form below and we'll get back to you within 24 hours.</p>
+
+                    <form id="contactForm" class="space-y-8">
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div class="relative z-0 w-full group">
+                                <input type="text" name="name" id="name" class="block py-2.5 px-0 w-full text-base text-cocoa bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:border-gold peer font-semibold" placeholder=" " required />
+                                <label for="name" class="absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 peer-focus:text-gold font-bold">Full Name</label>
+                            </div>
+                            <div class="relative z-0 w-full group">
+                                <input type="email" name="email" id="email" class="block py-2.5 px-0 w-full text-base text-cocoa bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:border-gold peer font-semibold" placeholder=" " required pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$" />
+                                <label for="email" class="absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 peer-focus:text-gold font-bold">Email Address</label>
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div class="relative z-0 w-full group">
+                                <input type="tel" name="phone" id="phone" class="block py-2.5 px-0 w-full text-base text-cocoa bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:border-gold peer font-semibold" placeholder=" " required minlength="10" />
+                                <label for="phone" class="absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 peer-focus:text-gold font-bold">Phone Number</label>
+                            </div>
+                            <div class="relative z-0 w-full group">
+                                <select id="budget" name="budget" required class="block py-2.5 px-0 w-full text-base text-gray-600 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:border-gold peer font-semibold cursor-pointer">
+                                    <option value="" disabled selected>Select Budget</option>
+                                    <option value="Under 5 Cr">Under ₹ 5 Cr</option>
+                                    <option value="5-10 Cr">₹ 5 Cr - ₹ 10 Cr</option>
+                                    <option value="10 Cr+">₹ 10 Cr+</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-gray-500 mb-3">Property Requirement</label>
+                            <div class="flex gap-6">
+                                <label class="flex items-center gap-2 cursor-pointer group">
+                                    <input type="radio" name="req" id="req-buy" value="buy" class="accent-gold w-4 h-4 cursor-pointer" checked>
+                                    <span class="text-gray-700 font-bold group-hover:text-gold transition-colors">Buy</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer group">
+                                    <input type="radio" name="req" id="req-sell" value="sell" class="accent-gold w-4 h-4 cursor-pointer">
+                                    <span class="text-gray-700 font-bold group-hover:text-gold transition-colors">Sell</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer group">
+                                    <input type="radio" name="req" id="req-invest" value="invest" class="accent-gold w-4 h-4 cursor-pointer">
+                                    <span class="text-gray-700 font-bold group-hover:text-gold transition-colors">Invest</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="relative z-0 w-full group">
+                            <textarea name="message" id="message" rows="3" class="block py-2.5 px-0 w-full text-base text-cocoa bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:border-gold peer resize-none font-semibold" placeholder=" " required></textarea>
+                            <label for="message" class="absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 peer-focus:text-gold font-bold">Your Message</label>
+                        </div>
+
+                        <button type="submit" id="submitBtn" class="w-full bg-cocoa hover:bg-choco text-white font-bold py-4 rounded-xl transition-colors shadow-lg hover:shadow-xl flex items-center justify-center gap-2 outline-none cursor-pointer">
+                            <span id="btnText">Send Request</span>
+                            <div id="btnLoader" class="loader hidden"></div>
+                        </button>
+
+                        <div id="formSuccess" class="hidden absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-ivory text-choco px-6 py-3 rounded-full text-center border border-gold shadow-2xl font-bold w-11/12 z-20">
+                            <i class="fas fa-check-circle mr-2 text-gold"></i> Sent to abrarfarooq1232@gmail.com successfully!
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-cocoa text-champagne/80 pt-20 pb-10 border-t-[6px] border-gold">
+        <div class="container mx-auto px-6 lg:px-12">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <div>
+                    <a href="#home" class="mb-6 block">
+                        <img src="image1/unnamed.png" alt="Logo" class="h-10 w-auto ">
+                    </a>
+                    <p class="mb-6 leading-relaxed text-sm font-medium">Your trusted partner in luxury real estate. Providing bespoke consultancy and exclusive property access worldwide.</p>
+                    <div class="flex gap-4">
+                        <a href="javascript:void(0)" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold hover:text-white transition-colors"><i class="fab fa-facebook-f"></i></a>
+                        <a href="javascript:void(0)" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold hover:text-white transition-colors"><i class="fab fa-twitter"></i></a>
+                        <a href="javascript:void(0)" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold hover:text-white transition-colors"><i class="fab fa-instagram"></i></a>
+                        <a href="javascript:void(0)" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold hover:text-white transition-colors"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-6 font-playfair tracking-wide">Quick Links</h4>
+                    <ul class="space-y-3 font-semibold">
+                        <li><a href="#about" class="hover:text-gold transition-colors inline-block"><i class="fas fa-angle-right mr-2 text-gold"></i> About Us</a></li>
+                        <li><a href="#services" class="hover:text-gold transition-colors inline-block"><i class="fas fa-angle-right mr-2 text-gold"></i> Our Services</a></li>
+                        <li><a href="#properties" class="hover:text-gold transition-colors inline-block"><i class="fas fa-angle-right mr-2 text-gold"></i> Properties</a></li>
+                        <li><a href="#contact" class="hover:text-gold transition-colors inline-block"><i class="fas fa-angle-right mr-2 text-gold"></i> Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-6 font-playfair tracking-wide">Services</h4>
+                    <ul class="space-y-3 font-semibold">
+                        <li><a href="#properties" class="hover:text-gold transition-colors inline-block"><i class="fas fa-angle-right mr-2 text-gold"></i> Luxury Villas</a></li>
+                        <li><a href="#properties" class="hover:text-gold transition-colors inline-block"><i class="fas fa-angle-right mr-2 text-gold"></i> Commercial Spaces</a></li>
+                        <li><a href="#services" onclick="document.getElementById('req-invest').checked=true;" class="hover:text-gold transition-colors inline-block"><i class="fas fa-angle-right mr-2 text-gold"></i> Investment Advice</a></li>
+                        <li><a href="#contact" class="hover:text-gold transition-colors inline-block"><i class="fas fa-angle-right mr-2 text-gold"></i> Property Valuation</a></li>
+                    </ul>
+                </div>
+
+                <!-- Footer Form / Newsletter -->
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-6 font-playfair tracking-wide">Newsletter</h4>
+                    <p class="text-sm mb-4 font-medium">Subscribe to receive the latest updates on exclusive off-market properties.</p>
+                    <form id="newsletterForm" class="flex flex-col gap-3 relative">
+                        <input type="email" id="newsletterEmail" required placeholder="Your email address" class="bg-white/10 border border-white/20 text-white font-semibold px-4 py-3 rounded-lg focus:outline-none focus:border-gold placeholder-champagne/50">
+                        <button type="submit" id="newsSubmitBtn" class="bg-gold hover:bg-white hover:text-cocoa text-white font-bold py-3 rounded-lg transition-colors flex justify-center items-center gap-2 cursor-pointer">
+                            <span id="newsBtnText">Subscribe</span>
+                            <div id="newsLoader" class="loader hidden border-t-cocoa"></div>
+                        </button>
+                        <div id="newsSuccess" class="hidden absolute top-full left-0 w-full mt-2 text-center text-gold text-sm font-bold bg-cocoa py-2 rounded shadow-lg border border-gold">
+                            <i class="fas fa-check-circle mr-1"></i> Thank you for subscribing!
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-sm font-bold">
+                <p>&copy; 2026 24/7 Real Estate Advisor. All Rights Reserved.</p>
+                <div class="flex gap-4 mt-4 md:mt-0">
+                    <a href="#" onclick="showToast('Privacy Policy opening...')" class="hover:text-gold transition-colors">Privacy Policy</a>
+                    <a href="#" onclick="showToast('Terms of Service opening...')" class="hover:text-gold transition-colors">Terms of Service</a>
+                    <a href="#" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="hover:text-gold transition-colors flex items-center gap-1"><i class="fas fa-arrow-up"></i> Back to Top</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/7006060536?text=Hello,%20I%20would%20like%20to%20know%20more%20about%20your%20properties." target="_blank" rel="noopener" class="fixed bottom-6 right-6 bg-[#25D366] text-white w-14 h-14 rounded-full flex items-center justify-center text-3xl shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 z-40 outline-none focus:ring-0 border-none animate-bounce" style="animation: bounce 2s infinite;" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Premium Property Details Modal (With Gallery) -->
+    <div id="propertyModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4 lg:p-10 opacity-0 transition-opacity duration-300">
+        <div class="absolute inset-0 bg-cocoa/90 backdrop-blur-md cursor-pointer" onclick="closeModal()"></div>
+        <div class="relative bg-white w-full max-w-5xl max-h-[90vh] rounded-3xl overflow-hidden shadow-2xl flex flex-col md:flex-row z-10 transform scale-95 transition-transform duration-300" id="modalContent">
+            
+            <button onclick="closeModal()" class="absolute top-4 right-4 w-10 h-10 bg-white/80 hover:bg-white text-cocoa rounded-full flex items-center justify-center shadow-md z-20 transition-colors focus:outline-none cursor-pointer">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+
+            <!-- Gallery Side -->
+            <div class="md:w-1/2 h-64 md:h-auto relative flex flex-col bg-beige p-2">
+                <div class="flex-grow rounded-2xl overflow-hidden relative shadow-inner mb-2">
+                    <img id="modalImgMain" src="" alt="Property" class="w-full h-full object-cover lightbox-img cursor-pointer">
+                    <div class="absolute top-4 left-4 bg-choco text-white text-xs font-bold px-3 py-1.5 rounded uppercase tracking-wider shadow-lg">Premium Listing</div>
+                </div>
+                <!-- Thumbnails -->
+                <div class="h-24 flex gap-2 overflow-x-auto pb-1">
+                    <img src="" class="w-1/3 h-full object-cover rounded-xl cursor-pointer hover:opacity-80 transition-opacity" id="modalThumb1" onclick="document.getElementById('modalImgMain').src = this.src">
+                    <img src="https://images.pexels.com/photos/29731407/pexels-photo-29731407.jpeg" class="w-1/3 h-full object-cover rounded-xl cursor-pointer hover:opacity-80 transition-opacity border-2 border-transparent hover:border-gold" onclick="document.getElementById('modalImgMain').src = this.src">
+                    <img src="https://images.pexels.com/photos/5822697/pexels-photo-5822697.jpeg" class="w-1/3 h-full object-cover rounded-xl cursor-pointer hover:opacity-80 transition-opacity border-2 border-transparent hover:border-gold" onclick="document.getElementById('modalImgMain').src = this.src">
+                </div>
+            </div>
+
+            <!-- Details Side -->
+            <div class="md:w-1/2 p-8 md:p-10 flex flex-col overflow-y-auto">
+                <div class="text-sm text-gold font-bold mb-2" id="modalLocation"><i class="fas fa-map-marker-alt mr-1"></i> Location</div>
+                <h3 class="text-3xl font-playfair font-bold text-cocoa mb-2" id="modalTitle">Property Title</h3>
+                <div class="text-3xl font-bold text-choco mb-6 font-playfair" id="modalPrice">Price</div>
+                
+                <div class="flex flex-wrap gap-4 border-y border-gray-200 py-4 mb-6">
+                    <span class="text-cocoa font-bold bg-ivory px-4 py-2 rounded-xl shadow-sm border border-beige"><i class="fas fa-bed text-gold mr-2 text-lg"></i><span id="modalBeds"></span> Beds</span>
+                    <span class="text-cocoa font-bold bg-ivory px-4 py-2 rounded-xl shadow-sm border border-beige"><i class="fas fa-bath text-gold mr-2 text-lg"></i><span id="modalBaths"></span> Baths</span>
+                    <span class="text-cocoa font-bold bg-ivory px-4 py-2 rounded-xl shadow-sm border border-beige"><i class="fas fa-vector-square text-gold mr-2 text-lg"></i><span id="modalSqft"></span></span>
+                </div>
+
+                <h4 class="font-bold text-cocoa text-lg mb-2">Description</h4>
+                <p class="text-gray-600 mb-6 text-sm leading-relaxed font-medium" id="modalDesc">Property description goes here.</p>
+
+                <h4 class="font-bold text-cocoa text-lg mb-3">Premium Amenities</h4>
+                <div class="mb-8 font-bold text-sm text-gray-700 grid grid-cols-2 gap-2" id="modalAmenities">
+                    <!-- Amenities inserted via JS -->
+                </div>
+
+                <div class="mt-auto pt-4 border-t border-gray-200">
+                    <a id="modalWhatsAppBtn" href="#" target="_blank" class="w-full bg-choco hover:bg-cocoa text-white font-bold py-4 rounded-full transition-colors shadow-lg text-center flex items-center justify-center gap-2 outline-none">
+                        <i class="fab fa-whatsapp text-xl"></i> Contact Agent Instantly
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Lightbox Gallery Modal -->
+    <div id="lightboxModal" class="fixed inset-0 z-[150] hidden flex items-center justify-center bg-cocoa/95 backdrop-blur-lg opacity-0 transition-opacity">
+        <button onclick="closeLightbox()" class="absolute top-6 right-6 text-white hover:text-gold text-4xl transition-colors cursor-pointer z-50">
+            <i class="fas fa-times"></i>
+        </button>
+        <button onclick="prevLightboxImage()" class="absolute left-6 text-white hover:text-gold text-4xl transition-colors cursor-pointer z-50">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button onclick="nextLightboxImage()" class="absolute right-6 text-white hover:text-gold text-4xl transition-colors cursor-pointer z-50">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+        <img id="lightboxImage" src="" alt="Gallery Image" class="max-h-[90vh] max-w-[90vw] object-contain shadow-2xl rounded-lg">
+    </div>
+
+    <!-- Generic Toast Message -->
+    <div id="toastMsg" class="fixed top-24 left-1/2 transform -translate-x-1/2 bg-cocoa text-white px-6 py-3 rounded-full shadow-2xl z-[100] transition-all duration-300 opacity-0 pointer-events-none flex items-center gap-2 font-bold">
+        <i class="fas fa-info-circle text-gold"></i> <span id="toastText">Message</span>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        // Initialize AOS Animations
+        AOS.init({ duration: 800, once: true, offset: 50, easing: 'ease-out-cubic' });
+
+        // Navbar Scroll Logic
+        const navbar = document.getElementById('navbar');
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll("section[id]");
+
+        window.addEventListener('scroll', () => {
+            let current = "";
+            const scrollY = window.pageYOffset;
+
+            if (scrollY > 50) {
+                navbar.classList.replace('bg-transparent', 'bg-ivory');
+                navbar.classList.add('shadow-premium');
+                mobileBtn.classList.replace('text-white', 'text-cocoa');
+                navLinks.forEach(link => link.classList.replace('text-white', 'text-cocoa'));
+            } else {
+                navbar.classList.replace('bg-ivory', 'bg-transparent');
+                navbar.classList.remove('shadow-premium');
+                mobileBtn.classList.replace('text-cocoa', 'text-white');
+                navLinks.forEach(link => link.classList.replace('text-cocoa', 'text-white'));
+            }
+
+            // ScrollSpy for Active Links
+            sections.forEach((section) => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= sectionTop - 200) current = section.getAttribute("id");
+            });
+
+            navLinks.forEach((a) => {
+                a.classList.remove("active");
+                if (a.getAttribute("href") === `#${current}`) a.classList.add("active");
+            });
+        });
+
+        // Mobile Menu
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-link').forEach(link => link.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+        // Counters Animation
+        const counters = document.querySelectorAll('.counter');
+        let animated = false;
+        const animateCounters = () => {
+            counters.forEach(counter => {
+                counter.innerText = '0';
+                const target = +counter.getAttribute('data-target');
+                const updateCount = () => {
+                    const count = +counter.innerText;
+                    const inc = target / 200;
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + inc);
+                        setTimeout(updateCount, 15);
+                    } else counter.innerText = target;
+                };
+                updateCount();
+            });
+        };
+
+        const statsObserver = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting && !animated) {
+                animateCounters();
+                animated = true;
+            }
+        }, { threshold: 0.5 });
+        const statsSection = document.getElementById('stats-section');
+        if(statsSection) statsObserver.observe(statsSection);
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const answer = this.nextElementSibling;
+                const icon = this.querySelector('i');
+                document.querySelectorAll('.faq-answer').forEach(ans => { if (ans !== answer) ans.style.maxHeight = null; });
+                document.querySelectorAll('.faq-btn i').forEach(i => { if (i !== icon) { i.classList.replace('fa-minus', 'fa-plus'); i.style.transform = 'rotate(0deg)'; }});
+                if (answer.style.maxHeight) {
+                    answer.style.maxHeight = null;
+                    icon.classList.replace('fa-minus', 'fa-plus');
+                    icon.style.transform = 'rotate(0deg)';
+                } else {
+                    answer.style.maxHeight = answer.scrollHeight + "px";
+                    icon.classList.replace('fa-plus', 'fa-minus');
+                    icon.style.transform = 'rotate(180deg)';
+                }
+            });
+        });
+
+        // Property Search Filter Logic
+        function filterProperties() {
+            const loc = document.getElementById('filter-loc').value;
+            const type = document.getElementById('filter-type').value;
+            const budget = document.getElementById('filter-budget').value;
+            const cards = document.querySelectorAll('.property-card');
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const cLoc = card.dataset.location;
+                const cType = card.dataset.type;
+                const cBudget = card.dataset.budget;
+
+                const matchLoc = (loc === 'all' || cLoc === loc);
+                const matchType = (type === 'all' || cType === type);
+                const matchBudget = (budget === 'all' || cBudget === budget);
+
+                if(matchLoc && matchType && matchBudget) {
+                    card.style.display = 'flex';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            document.getElementById('no-results').style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+
+        // Property Modal with Gallery Setup
+        const modal = document.getElementById('propertyModal');
+        const modalContent = document.getElementById('modalContent');
+        
+        function openModal(title, price, location, beds, baths, sqft, img, desc, amenities) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalPrice').innerText = price;
+            document.getElementById('modalLocation').innerHTML = `<i class="fas fa-map-marker-alt mr-1"></i> ${location}`;
+            document.getElementById('modalBeds').innerText = beds;
+            document.getElementById('modalBaths').innerText = baths;
+            document.getElementById('modalSqft').innerText = sqft;
+            document.getElementById('modalImgMain').src = img;
+            document.getElementById('modalThumb1').src = img;
+            document.getElementById('modalDesc').innerText = desc;
+            
+            const amArr = amenities.split(', ');
+            let amHtml = '';
+            amArr.forEach(am => amHtml += `<span><i class="fas fa-check-circle text-gold mr-2"></i>${am}</span>`);
+            document.getElementById('modalAmenities').innerHTML = amHtml;
+
+            const waMsg = encodeURIComponent(`Hello, I would like to know more about the property: ${title} located at ${location} priced at ${price}.`);
+            document.getElementById('modalWhatsAppBtn').href = `https://wa.me/18001234567?text=${waMsg}`;
+
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modalContent.classList.remove('scale-95');
+            }, 10);
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0');
+            modalContent.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }, 300);
+        }
+
+        // Lightbox Gallery Logic
+        const lightboxModal = document.getElementById('lightboxModal');
+        const lightboxImage = document.getElementById('lightboxImage');
+        let lightboxSources = [];
+        let currentLightboxIndex = 0;
+
+        document.addEventListener('click', function(e) {
+            if(e.target && e.target.classList.contains('lightbox-img')) {
+                // Collect all current lightbox images to enable next/prev
+                const allLightboxImgs = document.querySelectorAll('.lightbox-img');
+                lightboxSources = Array.from(allLightboxImgs).map(img => img.src);
+                currentLightboxIndex = lightboxSources.indexOf(e.target.src);
+                
+                lightboxImage.src = e.target.src;
+                lightboxModal.classList.remove('hidden');
+                setTimeout(() => lightboxModal.classList.remove('opacity-0'), 10);
+                document.body.style.overflow = 'hidden';
+            }
+        });
+
+        function closeLightbox() {
+            lightboxModal.classList.add('opacity-0');
+            setTimeout(() => {
+                lightboxModal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }, 300);
+        }
+
+        function nextLightboxImage() {
+            currentLightboxIndex = (currentLightboxIndex + 1) % lightboxSources.length;
+            lightboxImage.src = lightboxSources[currentLightboxIndex];
+        }
+
+        function prevLightboxImage() {
+            currentLightboxIndex = (currentLightboxIndex - 1 + lightboxSources.length) % lightboxSources.length;
+            lightboxImage.src = lightboxSources[currentLightboxIndex];
+        }
+
+        // Contact Form Submission with EmailJS Config
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            const btnText = document.getElementById('btnText');
+            const loader = document.getElementById('btnLoader');
+            const success = document.getElementById('formSuccess');
+
+            btn.disabled = true;
+            btnText.innerText = 'Sending...';
+            loader.classList.remove('hidden');
+
+            /* 
+               EmailJS Implementation:
+               Uncomment below lines and add Service ID / Template ID from emailjs.com
+               emailjs.sendForm('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', this)
+                   .then(function() { show success }, function(error) { show error });
+            */
+
+            // Simulating API call for demonstration
+            setTimeout(() => {
+                success.classList.remove('hidden');
+                this.reset();
+                btn.disabled = false;
+                btnText.innerText = 'Send Request';
+                loader.classList.add('hidden');
+                setTimeout(() => success.classList.add('hidden'), 5000);
+            }, 1500);
+        });
+
+        // Newsletter Form Submission with EmailJS Config
+        document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('newsSubmitBtn');
+            const btnText = document.getElementById('newsBtnText');
+            const loader = document.getElementById('newsLoader');
+            const success = document.getElementById('newsSuccess');
+
+            btn.disabled = true;
+            btnText.innerText = 'Subscribing...';
+            loader.classList.remove('hidden');
+            success.classList.add('hidden');
+
+            // Simulating API call
+            setTimeout(() => {
+                success.classList.remove('hidden');
+                this.reset();
+                btn.disabled = false;
+                btnText.innerText = 'Subscribe';
+                loader.classList.add('hidden');
+                setTimeout(() => success.classList.add('hidden'), 5000);
+            }, 1200);
+        });
+
+        // Toast Notification Function
+        function showToast(msg) {
+            const toast = document.getElementById('toastMsg');
+            document.getElementById('toastText').innerText = msg;
+            toast.classList.remove('opacity-0', '-translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-4');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
